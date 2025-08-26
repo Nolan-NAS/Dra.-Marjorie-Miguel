@@ -1,0 +1,270 @@
+/* ====== RESET GLOBAL ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #F5F5F5; /* Cor de fundo clara */
+  color: #554434; /* Marrom escuro principal */
+  line-height: 1.6;
+}
+
+/* ====== CABEÇALHO ====== */
+header {
+  background-color: #CAC5B8; /* Bege claro institucional */
+  padding: 15px 30px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 50px;
+  margin-right: 15px;
+}
+
+header h1 {
+  font-family: 'Lora', serif;
+  font-size: 1.5em;
+  color: #554434;
+}
+
+/* ====== NAVEGAÇÃO ====== */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #554434;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #8A6A3E; /* Dourado escuro */
+  text-decoration: underline;
+}
+
+/* ====== CONTEÚDO PRINCIPAL ====== */
+main {
+  padding: 120px 20px 40px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+h2 {
+  font-family: 'Lora', serif;
+  color: #857667; /* Marrom médio institucional */
+  margin-bottom: 15px;
+  font-size: 1.6em;
+}
+
+section {
+  margin-bottom: 50px;
+}
+
+ul {
+  padding-left: 20px;
+  margin-top: 10px;
+}
+
+/* ====== RODAPÉ ====== */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #CAC5B8;
+  color: #554434;
+  font-size: 0.9em;
+}
+
+/* ====== LINKS ====== */
+a {
+  color: #8A6A3E;
+  transition: 0.3s;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ====== BOTÕES FLUTUANTES ANIMADOS ====== */
+@keyframes pulse {
+  0%, 100% {
+    transform: translateY(0px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    
+  }
+  50% {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.floating-btn {
+  position: fixed;
+  bottom: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  color: white;
+  font-size: 26px;
+  line-height: 60px;
+  text-align: center;
+  text-decoration: none;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  animation: pulse 2.5s infinite ease-in-out;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Efeito ao passar o mouse */
+.floating-btn:hover {
+  transform: scale(1.15) rotate(3deg);
+  opacity: 0.92;
+  animation: none; /* pausa a flutuação no hover */
+  
+}
+
+/* Botão WhatsApp */
+.btn-whatsapp {
+  right: 20px;
+  background-color: #25D366;
+}
+
+/* Botão Instagram */
+.btn-instagram {
+  right: 90px;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+
+/* Botão Email */
+.btn-email {
+  right: 160px;
+  background-color: #554434;
+}
+
+/* Responsividade para botões */
+@media (max-width: 768px) {
+  .floating-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+    line-height: 50px;
+  }
+
+  .btn-whatsapp { right: 15px; }
+  .btn-instagram { right: 75px; }
+  .btn-email { right: 135px; }
+}
+
+/* ====== ANIMAÇÃO DE CARREGAMENTO ====== */
+@keyframes loading {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.loader {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border: 6px solid #CAC5B8; /* Cor do fundo */
+  border-top-color: #554434; /* Cor do carregamento */
+  border-radius: 50%;
+  animation: loading 1s linear infinite;
+}
+/* ====== ANIMAÇÃO DE TRANSIÇÃO DE PÁGINA ====== */
+.page-transition {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+.page-transition.active {
+  opacity: 1;
+}
+/* ====== ANIMAÇÃO DE SCROLL SUAVE ====== */
+html {
+  scroll-behavior: smooth;
+}
+/* ====== ANIMAÇÃO DE TÍTULO ====== */
+@keyframes titleAnimation {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+h1, h2 {
+  animation: titleAnimation 0.5s ease-out forwards;
+}
+/* ====== ANIMAÇÃO DE BOTÕES ====== */
+@keyframes buttonAnimation {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+button, .btn {
+  animation: buttonAnimation 0.5s ease-out forwards;
+  transition: background-color 0.3s, transform 0.3s;
+}
+button:hover, .btn:hover {
+  background-color: #8A6A3E; /* Dourado escuro */
+  transform: translateY(-2px);
+}
+/* ====== ANIMAÇÃO DE IMAGENS ====== */
+@keyframes imageAnimation {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+img {
+  animation: imageAnimation 0.5s ease-out forwards;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+
+
+
+
+
+
+
+
+
